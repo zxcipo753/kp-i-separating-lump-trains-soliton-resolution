@@ -33,3 +33,7 @@ With NumPy available, a further computation approximates the transverse evolutio
 ## Citation
 
 [CITATION.cff](CITATION.cff) describes the companion software and links to the [project repository](https://github.com/zxcipo753/kp-i-separating-lump-trains-soliton-resolution). For the mathematical results, cite the preprint by title, authors and date above.
+
+## Lean 4 companion archive (partial formalization)
+
+Version `1.0.1` adds the Stage-1 Lean 4 companion archive `kp-i-lumps-lean4-v101.tar.gz`, verified across four independent kernel gates without custom axioms (48 audited root declarations; see `SCOPE.md` inside the archive).

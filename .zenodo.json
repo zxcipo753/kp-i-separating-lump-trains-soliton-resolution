@@ -3,7 +3,7 @@
   "upload_type": "publication",
   "publication_type": "preprint",
   "publication_date": "2026-12-28",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "creators": [
     {
       "name": "Wu, Peiwei",
@@ -16,13 +16,14 @@
       "affiliations": []
     }
   ],
-  "description": "<p>For the KP-I equation on the plane, a conserved holomorphic determinant assigns mass to its zeros. Each fundamental lump saturates the mass bound for one zero. This yields forward orbital stability in the mass and energy norms for a fixed finite train of boosted lumps with strictly ordered projected velocities and sufficiently large ordered projected gaps. The mass estimate for energy solutions is independent of the initial energy.</p><p>On a dense Gδ set of real energy data, even a subsequential decomposition into finitely many pairwise separating fundamental lumps with fixed parameters and free radiation with vanishing L² error is impossible. The argument uses persistence of simple zeros and the zero-free limiting determinant of the free evolution. It leaves open more general forms of soliton resolution.</p>",
+  "description": "<p>For the KP-I equation on the plane, a conserved holomorphic determinant assigns mass to its zeros. Each fundamental lump saturates the mass bound for one zero. This yields forward orbital stability in the mass and energy norms for a fixed finite train of boosted lumps with strictly ordered projected velocities and sufficiently large ordered projected gaps. The mass estimate for energy solutions is independent of the initial energy.</p><p>On a dense Gδ set of real energy data, even a subsequential decomposition into finitely many pairwise separating fundamental lumps with fixed parameters and free radiation with vanishing L² error is impossible. The argument uses persistence of simple zeros and the zero-free limiting determinant of the free evolution. It leaves open more general forms of soliton resolution.</p><p>Version 1.0.1 adds a partial Stage-1 Lean 4 companion archive (<code>kp-i-lumps-lean4-v101.tar.gz</code>, 48 audited root declarations checked across four independent kernel gates without custom axioms; see <code>SCOPE.md</code> inside the archive for the exact formalized vs. analytic boundary).</p>",
   "keywords": [
     "KP-I equation",
     "orbital stability",
     "lump solutions",
     "perturbation determinants",
-    "soliton resolution"
+    "soliton resolution",
+    "Lean 4"
   ],
   "related_identifiers": [
     {

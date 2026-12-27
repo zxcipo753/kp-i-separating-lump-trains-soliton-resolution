@@ -1,4 +1,4 @@
-"""Offline checks for Q95-088. Standard library, plus extra diagnostics if NumPy is installed."""
+"""Offline checks for the KP-I multi-lump stability certificate. Standard library, plus extra diagnostics if NumPy is installed."""
 import os
 import cmath
 for name in ("OMP_NUM_THREADS","VECLIB_MAXIMUM_THREADS","OPENBLAS_NUM_THREADS","MKL_NUM_THREADS"):
