@@ -1,0 +1,821 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[textwidth=6.28in,textheight=9in,centering]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Orbital stability of separating KP-I lumps in the mass norm and an obstruction to finite soliton resolution},pdfauthor={Peiwei Wu and Qian Peng}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\sgn}{sgn}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathcal T}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\setlength{\emergencystretch}{1.7em}
+\raggedbottom
+\clubpenalty=8500
+\widowpenalty=8500
+\displaywidowpenalty=8500
+\title{Orbital stability of separating KP-I lumps in the mass norm and an obstruction to finite soliton resolution}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. Email: \texttt{qianpeng@student.unimelb.edu.au}.}}
+\date{December 28, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For the KP-I equation on the plane we prove forward orbital stability of any fixed finite train of fundamental lumps whose velocities and initial centers are strictly ordered in a common direction, with sufficiently large initial gaps. The estimate holds in the energy norm and in \(L^2\). In the latter case it is uniform over energy solutions with no bound on their initial energy. We construct a conserved holomorphic determinant on \(L^2\) and show that each lump saturates a mass inequality for a single zero. A truncated energy estimate shows that only translations lie in the kernel of the resulting stability form. We also prove that a dense \(G_\delta\) set of energy data admits no decomposition into finitely many separating fundamental lumps and free radiation with vanishing \(L^2\) error, even along a sequence of times tending to infinity in modulus.
+\end{abstract}
+
+\section{Introduction and main results}
+The fundamental lump of the Kadomtsev--Petviashvili I equation can have arbitrarily small mass. This raises two related questions. Can a small perturbation in mass norm destabilize a group of lumps moving apart? And if small lumps are easy to add, how restrictive is a description of the final state by a \emph{finite} list of them? We answer both questions using the zeros of a single conserved function.
+
+We use the real equation on \(\R^2\)
+\begin{equation}\label{kp}
+ u_t+u_{xxx}-(Du)_y+3(u^2)_x=0,\qquad D=\partial_x^{-1}\partial_y .
+\end{equation}
+The Fourier transform has phase \(-i(x\xi+y\eta)\) and no prefactor. Thus \(D\) has symbol \(m=\eta/\xi\). We write \(d\mu=d\xi\,d\eta/(2\pi)^2\) and use
+\[
+ E=\{u\in L^2:u_x,Du\in L^2\},\quad K(u)^2=\|u_x\|_2^2+\|Du\|_2^2,\quad
+ \|u\|_E^2=\|u\|_2^2+K(u)^2 .
+\]
+An energy solution is the continuous extension from smooth data given by Ionescu, Kenig and Tataru~\cite[Theorem~1.1]{IKT}. Their unknown is \(6u\). In our notation the two conserved quantities are
+\[
+ M(u)=\int_{\R^2} u^2,\qquad H(u)=\tfrac12 K(u)^2-\int_{\R^2} u^3 .
+\]
+We call \(\sqrt{M(u)}\) the mass norm. A \emph{strong mass limit} on an interval \(I\) containing zero means a limit of energy solutions in \(C_{\mathrm{loc}}(I;L^2)\).
+
+\subsection{Separating trains}
+For \(P\in\R^2\), let \(\T_P f(w)=f(w-P)\). For \(c>0\) and \(\beta\in\R\), put
+\begin{equation}\label{profiles}
+ \begin{aligned}
+ Q_c(x,y)&=2\partial_x^2\log(x^2+cy^2+3/c)=cQ_1(\sqrt c\,x,cy),\\
+ S_\beta f(x,y)&=f(x+\beta y,y),\qquad q_{c,\beta}=S_\beta Q_c,\\
+ V(c,\beta)&=(c+\beta^2,-2\beta).
+ \end{aligned}
+\end{equation}
+Then \(\T_{tV(c,\beta)}q_{c,\beta}\) solves \eqref{kp}. Set \(X_0=L^2\) and \(X_1=E\).
+
+\begin{theorem}[Forward orbital stability]\label{train}
+Fix \(N\ge1\), \(c_j>0\), \(\beta_j\in\R\) and a unit vector \(e\in\R^2\). Write \(q_j=q_{c_j,\beta_j}\), \(V_j=V(c_j,\beta_j)\), and suppose
+\[
+ \Delta_j=e\cdot(V_{j+1}-V_j)>0\qquad(1\le j<N).
+\]
+There are constants \(C,L_0,\epsilon_0>0\) and a nonnegative function \(\rho(L)\to0\) as \(L\to\infty\), depending only on this list and \(e\), with the following property. For either \(i=0\) or \(i=1\), take any \(L\ge L_0\), \(0\le\epsilon\le\epsilon_0\), centers satisfying \(e\cdot(P_{j+1}^0-P_j^0)\ge L\), and any energy solution with
+\[
+ \Big\|u(0)-\sum_{j=1}^N\T_{P_j^0}q_j\Big\|_{X_i}\le\epsilon .
+\]
+There exist \(P_j\in C^1([0,\infty);\R^2)\) with \(\max_j|P_j(0)-P_j^0|\le C\epsilon\) such that
+\begin{equation}\label{orb}
+ \sup_{t\ge0}\left(\Big\|u(t)-\sum_{j=1}^N\T_{P_j(t)}q_j\Big\|_{X_i}
+       +\max_j|P'_j(t)-V_j|\right)\le C\epsilon+\rho(L).
+\end{equation}
+Moreover \(e\cdot(P_{j+1}(t)-P_j(t))\ge (L+\Delta_j t)/2\) for every \(t\ge0\) and \(j<N\). For \(N=1\) omit all separation conditions and take \(\rho=0\).
+
+For \(i=0\) no bound on \(H(u(0))\) or \(\|u(0)\|_E\) is required. The same assertion holds for every strong mass limit on \([0,\infty)\) satisfying the initial inequality.
+\end{theorem}
+
+For example, two unboosted lumps of speeds \(1\) and \(4\) may start at any transverse offsets if the faster one starts at least \(L\) ahead in \(x\). Their longitudinal gap stays above \((L+3t)/2\). Equal intrinsic speeds are also allowed when the boosts differ and the ordering holds. We obtain no uniform constants as a projected velocity gap tends to zero. The conclusion allows drift of the centers.
+
+\subsection{The obstruction to finite resolution}
+Let \(S(t)\) denote the free group, with symbol \(e^{it\omega}\) where \(\omega(\xi,\eta)=\xi^3+\eta^2/\xi\). Parentheses distinguish the free evolution from the shear \(S_\beta\).
+
+\begin{theorem}[Generic failure of finite fundamental-lump resolution]\label{generic}
+There is a dense \(G_\delta\) subset \(\mathcal G_E\) of real \(E\) such that for every \(u(0)\in\mathcal G_E\) the energy solution admits no representation
+\begin{equation}\label{res}
+ u(t_k)=\sum_{j=1}^{J}\T_{P_{j,k}}q_{c_j,\beta_j}+S(t_k)f+o_{L^2}(1)
+\end{equation}
+for any sequence \(|t_k|\to\infty\), integer \(J\ge0\), fixed real \(f\in L^2\), fixed \(c_j>0\) and \(\beta_j\in\R\), and centers with \(|P_{j,k}-P_{\ell,k}|\to\infty\) for \(j\ne\ell\).
+There is also a dense \(G_\delta\) subset \(\mathcal G_2\) of real \(L^2\) for which the same exclusion holds for every strong mass limit with that initial datum, along times in its interval of definition.
+\end{theorem}
+
+No velocity ordering is imposed in \eqref{res}. The parameters may even converge to finite limits with positive limiting speeds, by continuity in \(L^2\). The statement is one of Baire category. It neither supplies an infinite decomposition nor excludes a description by more general coherent structures. Collisions, nonseparating clusters, general soliton resolution and the existence of a unique strong flow for arbitrary mass data remain outside our conclusions.
+
+\subsection{Background and proof strategy}
+Liu and Wei~\cite{LW} established the translation kernel, Morse index and orbital stability of the fundamental lump. Liu, Wei and Yang~\cite{LWY} proved uniqueness of the ground state. For a perturbation small only in \(L^2\), the second variation of the energy need not even be finite. For several lumps there is a further difficulty. Total mass alone does not distinguish a transfer of mass from one profile to another.
+
+Explicit rational families exhibit several types of peak dynamics, including separations of order \(|t|^{1/2}\) in the examples of Chakravarty and Zowada~\cite{CZ}. Our stability estimate concerns perturbations of prescribed, linearly separating profiles. In a different regime, Donmazov, Liu and Perry~\cite{DLP} describe the radiation field under smallness and localization hypotheses excluding lumps. In the unweighted topologies here, arbitrarily small balls about zero contain lumps. The distinction is central to Theorem~\ref{generic}.
+
+The spectral interpretation of lumps goes back to the study of the discrete spectrum of the nonstationary Schr\"odinger operator. See, for example, Villarroel and Ablowitz~\cite{VA} on multipole lumps. We need a scalar invariant continuous on the full mass space, without a reconstruction hypothesis. Perturbation determinants provide low-regularity conservation laws for several one-dimensional integrable equations~\cite{KVZ}. For KP-I the inverse of the conjugated nonstationary Schr\"odinger operator has only a weak \(L^2\) kernel estimate. We construct a fourth-order determinant, restoring the quadratic and cubic terms separately. The quadratic term has a prescribed order of integration. A projected volume estimate for evolution in \(y\) then fixes the sign of the logarithm.
+
+The resulting function \(F(z;u)\) is bounded by one for \(\Re z>0\). Each zero \(s+ib\) accounts for \(16\pi s/\sqrt3\) of the mass. A lump has precisely one zero, and equality holds. We penalize both the mass left after selecting the zeros and the displacements of these zeros in the complex plane. The second term detects changes of boost, which preserve mass. To identify a null direction of this functional we first recover finite energy from a family of truncated second variations. This permits use of the single-lump kernel theorem even for a direction initially in \(L^2\).
+
+Separation has two uses. It splits the second variations near a train, and it lets us insert a new simple zero by adding a distant small lump. Iterating the latter argument in open sets gives infinitely many zeros on a residual set. Free radiation has a zero-free limiting determinant, so \eqref{res} cannot hold there.
+
+\section{A determinant on the mass space}\label{det}
+Put \(\alpha=1/\sqrt3\), \(\HH=\{z\in\C:\Re z>0\}\) and
+\[
+ L_z=\partial_x^2+2z\partial_x+i\alpha\partial_y .
+\]
+We begin with the inverse of \(L_z\). Two features of the construction will be used repeatedly. Cycles of length at least three admit absolute estimates in physical space. The cycle of length two instead has a bounded Fourier multiplier obtained by integrating in transverse frequency first.
+
+\subsection{The inverse kernel}
+
+Use \(z=a+ib\), \(a>0\). In frequency variables \((p,r)\) the symbol is
+\(l_z=-p^2+2izp-\alpha r\). Its reciprocal is locally integrable. Write \(G_z\) for the convolution inverse, with kernel
+\[
+ g_z(x,y)=\frac{-i\operatorname{sgn} y}{2\pi\alpha}
+ \int_{py>0} e^{ip(x-2by/\alpha)-ip^2y/\alpha-2apy/\alpha}\,dp .
+\]
+This follows by inverting in \(r\) first (the pole is in the upper half-plane for \(p>0\)). Truncating to \(|p|\le R\) gives \(g_{z,R}\). Uniformly, with \(X=x-2by/\alpha\),
+\[
+ |g_{z,R}|\lesssim
+ |y|^{-1/2} e^{-a|X|/2}+\min\{|X|^{-1},(a|y|)^{-1}\}.
+\]
+Indeed on \(|p|\le \alpha|X|/(4|y|)\) the phase derivative has magnitude at least \(|X|/2\) and is monotone. On the rest use the second derivative estimate for a quadratic phase with the decreasing exponential amplitude. The absolute integral on the first interval is at most \(C/(a|y|)\). The displayed majorant has weak \(L^2\) norm at most \(C a^{-1/2}\) by measuring its two superlevel sets separately. The same proof works on a subinterval of the half-line.
+
+\subsection{An absolute cycle estimate}
+\begin{lemma}\label{wheel}
+
+For every fixed \(n\ge3\) the absolute cycle integral satisfies
+\[
+ \int\prod_{j=1}^n |f_j(w_j) k_j(w_j-w_{j+1})|\prod_j dw_j
+ \le C_n \prod_j\|f_j\|_2\|k_j\|_{2,\infty},\quad w_{n+1}=w_1 .
+\]
+\end{lemma}
+\begin{proof}
+All weak norms below are Lorentz norms \(\sup_{t>0}t|\{|k|>t\}|^{1/2}\). The forms are the edges of the wheel with the hub fixed at zero. For characteristic functions of finite measures \(m_e>0\), every spanning tree bounds the integral by the product of its measures, by a change of variables. Order edges by increasing \(m_e\) and greedily take a forest. For every proper nonempty initial segment of \(j\) edges its rank exceeds \(j/2\). Indeed on a component without the hub there are at most as many edges as vertices, with no double edges. Thus on \(k\ge3\) vertices there are fewer than \(2(k-1)\) edges, and on two vertices there is at most one. A component with the hub and \(k\ge1\) rim vertices has at most \(2k-1\) edges unless it is the full wheel. Thus the greedy product is bounded by
+\(\prod m_e^{1/2}(\min m_e/\max m_e)^{1/2}\), by telescoping consecutive measure ratios. Indeed, if \(r_j\) is the rank of the first \(j\) edges in this ordering, the tree product divided by \(\prod_e m_e^{1/2}\) is
+\[
+ \prod_{j=1}^{2n-1}(m_j/m_{j+1})^{r_j-j/2}.
+\]
+Decompose each factor into decreasing rearrangement blocks of ranks \([2^d,2^{d+1})\), breaking ties using nonatomicity. The block is bounded by the value of the decreasing rearrangement at \(2^d\), on measure at most \(2^d\) (pad by zeros). These values times \(2^{d/2}\) are bounded in \(\ell^\infty\) by the weak norm, and in \(\ell^2\) by a constant times the strong norm when available. For fixed differences of the block indices use Cauchy--Schwarz on two strong factors to sum the common shift. The remaining differences sum by the exponential decay in their span. This proves the estimate.
+\end{proof}
+
+At length two the parallel rim edges already have rank one. We therefore define the second term separately.
+
+\subsection{Regularization}
+
+Put \(d\mu(k)=d\xi\,d\eta/(2\pi)^2\), \(k=(\xi,\eta)\), \(m=\eta/\xi\). Define
+\[
+ T_2(z;u)=\frac1{4\pi\alpha}\int\widehat u(k)\widehat u(-k)
+ \int_{-1}^1\frac{d\theta/2}{z+i(\theta\xi+\alpha m)/2}\,d\mu(k).
+\]
+For \(n\ge3\) use the oriented cycle above with each \(f_j=u\) and each \(k_j=g_z\), without absolute values, to define \(T_n\).
+
+For \(u\in L^2\), put \(A=|u|^{1/2}G_z\,\sgn(u)|u|^{1/2}\), where \(\sgn u=u/|u|\) off the zero set and zero elsewhere. Both weights act by multiplication. Write \(\mathfrak S_p\) for the Schatten class of operators with singular values in \(\ell^p\).
+
+\begin{lemma}\label{analytic}
+We have \(\|A\|_{\mathfrak S_4}\lesssim a^{-1/2}\|u\|_2\) and \(T_n=\operatorname{tr}A^n\) for \(n\ge4\). The function
+\begin{equation}\label{F}
+ F(z;u)=\det{}_4(I+A)\exp(-T_2/2+T_3/3)
+\end{equation}
+is holomorphic on \(\HH\) and entire in the complex \(L^2\) field. It vanishes precisely when \(I+A\) fails to be invertible.
+\end{lemma}
+\begin{proof}
+Truncate the kernel and spatial weights to bounded sets and bounded values. The fourth power of the Schatten norm expands as an alternating four-cycle bounded by the preceding estimate, also for the absolute kernel. Dominated convergence in that integral gives convergence in \(\mathfrak S_4\) by applying it to differences. In particular \(T_n=\operatorname{tr} A^n\) for \(n\ge4\), with absolute integrals bounded by \((C a^{-1/2}\|u\|_2)^n\) by using the positive kernel and Schatten H\"older first on truncations. One can also use different vertex weights by domination by their sum. The same bounds and convergence apply to \(g_{z,R}\).
+
+By the regularized Fredholm determinant theorem~\cite[Chapter~9]{Simon}, the factor \(\det_4(I+A)\) is the ordinary Fredholm determinant of
+\((I+A)\exp(-A+A^2/2-A^3/3)\), which differs from the identity by a locally trace-norm convergent series starting in degree four. Thus zeros are exactly failures of invertibility. Near zero in \(u\),
+\[
+ \log F=\sum_{n\ge2}(-1)^{n+1}T_n/n .
+\]
+For holomorphy in \(z\), use local domination by the same estimates (or Cauchy integrals on compact circles in the right half-plane). For clarity, a uniform majorant on a small disk in \(z\) follows by replacing \(|X|\) in the kernel bound by its distance to the interval of shears, using the absolute bound \(C/(a|y|)\) on the added wedge. On that wedge the width is \(O(|y|)\), so this too is weak \(L^2\). 
+
+The absolute values in \(A\) require care when varying the field. Expand \(F(z;tu)\) in the scalar \(t\), using \(tA\). The coefficients are continuous homogeneous polynomials from the log series, locally uniformly summable on every bounded ball by Cauchy estimates on larger circles and the determinant bound from the trace-class series. This proves the assertion including uniform derivative bounds on bounded sets with \(a\) bounded away from zero.
+\end{proof}
+
+In particular \(F\) is invariant under spatial translations, first by the cycle formulas and then by continuation. We always complexify the field for analytic differentiation and restrict to real fields when taking a modulus.
+
+\subsection{The transverse evolution and the sign}
+
+For a truncated longitudinal band, write the two propagator frequencies as \((p,r),(p-\xi,r-\eta)\), with both longitudinal entries in the band. Integration of the product of reciprocals against \(dr/(2\pi)\) gives
+\[
+ \frac{-i}{2\alpha}\frac{\operatorname{sgn}p-\operatorname{sgn}(p-\xi)}
+ {\xi(2p-\xi-2iz+\alpha m)}.
+\]
+Indeed close the contour upwards, using the poles whose longitudinal entries are positive. Integrating in \(dp/(2\pi)\) over the full segment between 0 and \(\xi\) gives the formula for \(T_2\). Band restriction only deletes part of this segment. The resulting multiplier is bounded by \(1/(4\pi\alpha a)\) and converges pointwise a.e. This fixes the prescription for the quadratic term.
+
+The estimate below turns the zeros of \(F\) into a lower bound on mass. To see which subspace to project onto, note that the free evolution in increasing \(y\) expands the negative longitudinal frequencies. A real potential adds a skew-Hermitian matrix after discretization, so the growth of the volume in that subspace is bounded by its free growth.
+
+\begin{proposition}\label{sign}
+For real \(u\in L^2\) and every \(z\in\HH\),
+\begin{equation}\label{eq:sign}
+ |F(z;u)|\le1.
+\end{equation}
+\end{proposition}
+\begin{proof}
+First take real smooth compactly supported \(u\), with transverse support in an interval \([A_0,B_0]\). In \([-R,R]\) use symmetric midpoint quadrature with an even number of nodes, spacing \(d\), for the longitudinal frequency. On those nodes let
+\[
+ D_0(p)=i(-p^2+2izp)/\alpha,\quad
+ V_{pq}(y)=\frac{i d}{2\pi\alpha}(\mathcal F_x u)(p-q,y),
+\]
+where \(\mathcal F_x\) transforms in the first variable only. Then \(V^*=-V\). Write \(P\) for projection to the negative nodes, where \(\Re D_0>0\), and let \(U\) be the evolution of \(D_0+V\). The minor
+\[
+ J=\det_{P}\!\big(e^{-D_0(B_0-A_0)}P U(B_0,A_0) P\big)
+\]
+has modulus at most one. On the exterior power of degree \(\operatorname{rank}P\) the Hermitian part of the generator has largest eigenvalue \(\operatorname{tr}(P\Re D_0)\), by adding the largest diagonal entries. Gronwall and projection give the claim.
+
+On the interval, \(R_0=(\partial_y-D_0)^{-1}\) with forward propagation at positive nodes and backward at negative ones is
+\[
+ \begin{aligned} R_0&=W-E_0 C_0,\qquad
+ W(y,s)=1_{s<y}e^{D_0(y-s)},\quad
+ \\ E_0(y)&=e^{D_0(y-A_0)}|_{P},\quad
+ C_0 f=\int P e^{-D_0(s-A_0)} f(s)\,ds .\end{aligned}
+\]
+The discretized \(G_z u\) is \(-R_0 V\). Factoring
+\[I-R_0 V=(I-WV)(I+(I-WV)^{-1}E_0 C_0 V)\]
+gives
+\[
+ \det{}_2(I-R_0 V)=J\exp[-\operatorname{tr}(E_0 C_0 V)].
+\]
+
+Indeed the Volterra factor has determinant of order two equal to one (every loop of length at least two vanishes), and the finite determinant after reversing the rectangular factors is \(J\) by variation of constants. More explicitly, with \(B=-WV\) and \(C=(I+B)^{-1}E_0 C_0 V\), the correction in the product formula for \(\det_2\) together with the subtraction in \(\det_2(I+C)\) has exponent
+\[
+ -\operatorname{tr}(BC+C)=-\operatorname{tr}(E_0 C_0 V)
+ =-\int_{A_0}^{B_0}\operatorname{tr}(PV(y))\,dy .
+\]
+The product formula follows by finite-rank approximation in Hilbert--Schmidt norm. This exponent is purely imaginary.
+
+For fixed band and node mesh the last determinant equals the order-four version with the second and third loops restored. To see the spatial limit, the discrete kernel in physical variables is the quadrature sum for \(g_{z,R}\). In the time interval and on the spatial support of \(u\) its sandwiched operator has exactly the same traces of all powers \(n\ge2\) as \(-R_0V\), by expanding finite sums and integrating each vertex in \(x\). Equality of the order-two determinants follows from their scalar Taylor series and entire continuation. The kernels are bounded at fixed \(R\), and midpoint sums converge a.e., hence in the sandwiched Hilbert--Schmidt norm.
+
+For this band the quadratic trace is the restricted segment formula above. One can first omit \(|p|<\varepsilon\) for each propagator and use Fourier inversion, then restore it by dominated convergence in space and in the segment formula. As \(R\to\infty\), the order-four determinants and cubic cycles converge by the kernel bounds and the quadratic terms by the segment formula. This proves \eqref{eq:sign} by density.
+\end{proof}
+
+\section{Conservation and the first two coefficients}
+\subsection{Frequency integrals for the cycles}
+
+For smooth inputs with compact Fourier support write the successive node frequencies as \((p+t_j,r+v_j)\), with \(t_1=v_1=0\) and differences equal to the external input frequencies in cyclic order (current minus next). The loop multiplier is the integral of the product of the \(n\) reciprocals in \(dr/(2\pi)\) first and \(dp/(2\pi)\) second, integrated against the Fourier inputs with \(d\mu\) on the first \(n-1\) external variables, the last being minus their sum. After the first integration the integrand vanishes unless \(p\) lies between the extreme \(-t_j\), by closing in the empty half-plane. This identity also holds with polynomial numerators independent of \(r\), or of degree at most \(n-2\) in \(r\).
+
+Here are convergence details for this use of Fourier inversion. First restrict each longitudinal node to \(\varepsilon<|p_j|<R\), so the multipliers are bounded and square integrable, and the loop computation follows by Plancherel and truncation. For products with no numerator, on a bounded \(p\)-range rescale \(r=a\rho\). After removing the factor \(a^{1-n}\), the absolute integral in \(\rho\) is bounded by
+\[
+ \int_{\mathbb R}\prod_j(4(p+t_j)^2+\alpha^2\rho^2)^{-1/2}\,d\rho .
+\]
+Indeed arbitrary shifts of the symmetric decreasing factors can only decrease their integral, by intersecting intervals in the layer-cake formula. This majorant is integrable in the bounded independent \(p+t_j\), since integrating them first costs at most \(C(1+|\log |\rho||)^n\) near zero and \(C|\rho|^{-n}\) at infinity. This justifies removing the lower cutoff. The common \(p\)-range after residues is bounded independently of \(R\), so the upper restriction disappears. Spatial convergence for \(n\ge3\) follows from the cycle bounds. Polynomial identities below can therefore be checked on the residue integrals at generic fixed external frequencies, before integration against the inputs.
+
+\subsection{Conservation along the energy flow}
+\begin{proposition}\label{conserve}
+For every energy solution of \eqref{kp}, \(t\in\R\) and \(z\in\HH\),
+\begin{equation}\label{eq:conserved}
+ F(z;u(t))=F(z;u(0)).
+\end{equation}
+\end{proposition}
+\begin{proof}
+We prove cancellation at each homogeneous degree before taking limits of smooth solutions. This order matters at degree three, where contracting a pair of inputs produces exactly the prescribed two-factor integral.
+
+For the plane energy flow we use the smooth approximation property of energy well-posedness~\cite[Theorem~1.1(a,b)]{IKT}. On each compact time interval one may approximate in \(C_t E\) by solutions with arbitrarily high longitudinal Sobolev regularity and \(Du\in C_tL^2\). In particular those approximants are continuous into \(L^\infty\), by Fourier Cauchy--Schwarz with weight \(1+|\xi|^{2s}+m^2\), \(s>2\), whose reciprocal is integrable.
+
+For a band-limited test function \(u\) with smooth Fourier transform supported away from \(\xi=0\), set
+\[
+ B_0=-4(\partial_x+z)^3,\quad
+ B_1=-6u(\partial_x+z)-3u_x+3i\alpha Du.
+\]
+Here \(B_0\) denotes the differential operator, independently of the interval endpoint used in Section~\ref{det}. Direct multiplication, using \(3\alpha^2=1\), gives
+\[
+ \begin{aligned}Y_1&=i\omega(D_{x,y})u=[B_0,u]+[B_1,L_z],\qquad
+ \\Y_2&=-3\partial_x(u^2)=[B_1,u],\quad \omega=\xi^3+\eta^2/\xi .\end{aligned}
+\]
+The fields on the left act by multiplication on the right. In particular \(B_1\) between nodes \(p,q\) has coefficient \((-3i(p+q)-6z+3i\alpha m)\widehat u\) at their difference.
+
+Write \(dT_n[h]\) for the derivative in the field. A cyclic permutation preserves a loop since it merely shifts the two common integration variables at fixed external frequencies, with the transverse integration still first. Then
+\[
+ dT_2[Y_1]=0,\qquad
+ \frac{dT_n[Y_1]}{n}=\frac{dT_{n-1}[Y_2]}{n-1},\qquad n\ge3 .
+\]
+The first follows from oddness. In the loop with a distinguished edge, the \(B_0\) differences telescope upon cyclic averaging. For the remaining term, with \(G=L_z^{-1}\), the two adjacent factors give \(G[B_1,L_z]G=GB_1-B_1G\). Joining to the next or the preceding edge respectively gives \(G[B_1,u]\) in the shorter cycle.
+
+More explicitly the numerator is \(B_1(p,q)(l_q-l_p)\). Cancel one denominator at a time, relabel the remaining nodes cyclically in the second term, and integrate over the removed node to multiply the adjacent input operators. There are always at least two denominators left. The common transverse integral is taken first, so each term then has bounded common longitudinal range. All surviving \(B_1\) coefficients are bounded on this range for the chosen inputs. The absolute estimate for the shorter loop just proved, with the removed external integration on a bounded set, justifies these operations. This avoids a cyclic trace assertion for a non-trace-class operator.
+
+The log series therefore has derivative zero on \(Y_1+Y_2\) for sufficiently large \(a\). The identity passes by smooth frequency approximation to \(L^2\) data in a fixed compact Fourier band away from \(\xi=0\). For the regular solutions above, apply projections \(P_N\) to \(1/N\le|\xi|\le N, |\eta|\le N\). The projected equation has error
+\(-3\partial_x(P_N u^2-(P_Nu)^2)\) in the vector field. This tends to zero uniformly in \(L^2\) on compact time intervals by the stated embeddings, \(u_x\in C_t L^2\), and compactness of continuous time images. Projected time derivatives are in \(C_t L^2\). The derivative of \(F\) is uniformly bounded on bounded balls for fixed \(z\), so integrating and passing to the limit gives conservation at large \(a\), hence throughout the half-plane by holomorphic continuation. Passing to the energy limit yields \eqref{eq:conserved}.
+\end{proof}
+
+\subsection{Expansion on a dense class}
+\begin{lemma}\label{exp}
+
+For real Schwartz fields of compact Fourier support away from \(\xi=0\),
+\begin{equation}\label{eq:expansion}
+ \log |F(a;u)|=-\frac{M}{8\pi\alpha a}+\frac{H}{48\pi\alpha a^3}
+                    +o(a^{-3}),\qquad a\to+\infty .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Expanding the segment multiplier and using \(\int_{-1}^1\theta^2\,d\theta/2=\alpha^2=1/3\) gives
+\[
+ -\tfrac12\Re T_2=-\frac{M}{8\pi\alpha a}+\frac{K^2}{96\pi\alpha a^3}+O_u(a^{-5}).
+\]
+For each fixed \(n\ge3\), the frequency integral is \(O_u(a^{1-n})\) by the absolute bound after rescaling. For \(n\ge7\) the cycle estimate bounds the entire tail by \(O_u(a^{-7/2})\). It remains to examine the cubic and quartic terms.
+
+For the leading terms at \(n=3,4\), put
+\(d_i=\prod_{j\ne i}(t_j-t_i)\), \(m_{ij}=(v_j-v_i)/(t_j-t_i)\).
+For distinct \(t_j\) (a.e.), transverse residues for \(z=a\) give
+\[
+ \frac{-i}{2\pi\alpha}\sum_i\int_{-t_i}^0
+ \frac{dp}{d_i}
+ \prod_{j\ne i}\left(2ia-2p-t_i-t_j-\alpha m_{ij}\right)^{-1}.
+\]
+One subtracts \(1_{p>0}\) from each upper-pole indicator since all residues sum to zero. The leading coefficient vanishes by \(\sum_i t_i/d_i=0\) from polynomial interpolation. For \(n=4\), dominated convergence using the absolute estimate after rescaling gives \(o(a^{-3})\), even at near-coincidences. At \(n=3\) every pair difference is separated from zero on the input support. The next coefficient inside the sum, after factoring \((2ia)^{-3}\), is
+\[
+ \sum_i \frac{t_i(\sum_j t_j-t_i)+\alpha t_i\sum_{j\ne i} m_{ij}}{d_i}.
+\]
+The slope part integrates to zero by reversing the cycle and negating all node offsets, which preserves the external inputs up to permutation. The first part is \(-1\) by interpolation. Thus \(T_3=-\int u^3/(16\pi\alpha a^3)+O_u(a^{-4})\), proving \eqref{eq:expansion}.
+\end{proof}
+
+\section{Mass carried by the zeros}\label{mass}
+We shall count zeros with multiplicity. Set \(d=16\pi\alpha\) and \(\gamma=2/d^2\). To a zero \(z_j=s_j+ib_j\in\HH\) assign the mass \(m_j=d s_j\).
+
+\begin{proposition}\label{charge}
+For any finite selection of zeros of \(F(\cdot;u)\), including the empty selection,
+\begin{equation}\label{eq:charge}
+ R=M-\sum_j m_j\ge0,\qquad
+ H+\gamma\sum_j m_j^3\ge -\gamma R^3.
+\end{equation}
+The first assertion holds for real \(u\in L^2\) and the second for real \(u\in E\).
+\end{proposition}
+\begin{proof}
+Indeed the leading term \(-M/(8\pi\alpha a)+o(a^{-1})\) of \eqref{eq:expansion} holds on \(L^2\) by the quadratic formula and the norm bounds on the log tail. Divide out any finite collection of factors \((z-z_j)/(z+\overline{z_j})\), retaining modulus at most one by the disk Schwarz lemma. Taking the limit at real infinity proves \(\sum_{\rm all}s_j\le M/d\). For all zeros the product of these factors converges locally uniformly since each differs from one by at most \(2s_j/\Re z\). The quotient is zero-free, bounded by one, and its negative log modulus \(h\) is nonnegative harmonic. For \(a>2\sum s_j\), each negative log factor is bounded by
+\[
+ 0\le \frac12\log\frac{(a+s_j)^2+b_j^2}{(a-s_j)^2+b_j^2}
+ \le \log\frac{a+s_j}{a-s_j}
+ =2s_j/a+2s_j^3/(3a^3)+O(s_j^5/a^5).
+\]
+
+Consequently \(\lim_{a\to\infty}a h(a)=M/(8\pi\alpha)-2\sum_{\rm all}s_j\). Harnack on the half-plane gives \(a h(a)\le A h(A)\) for \(A>a>0\) (map \(A\) to the disk center). Comparing \eqref{eq:expansion} to the sum of these upper bounds yields
+\(H\ge-32\pi\alpha\sum_{\rm all}s_j^3=-\gamma\sum_{\rm all}m_j^3\).
+The omitted masses have sum at most \(R\).
+
+For general real energy data approximate by real Schwartz data of compact Fourier support away from the singular axis, dense by weighted Plancherel. The cubic integral is continuous by the embedding proved just below. Any fixed finite collection of isolated zeros persists with multiplicity in shrinking disks by locally uniform convergence and Rouch\'e, selecting the required number if the list uses only part of a multiplicity. This proves \eqref{eq:charge} without assuming an order-three expansion at rough regularity.
+\end{proof}
+
+To justify the embedding used above, note that \(E\hookrightarrow L^3\) follows from Hausdorff--Young and H\"older since \((1+\xi^2+m^2)^{-1/2}\in L^6(d\xi\,d\eta)\) by \(d\xi\,d\eta=|\xi|d\xi\,dm\). The same argument gives \(L^4\). Local compactness into \(L^2\) follows from uniform Fourier tails on bounded \(E\) sets, since \(|\eta|\le(\xi^2+m^2)/2\).
+
+\subsection{Saturation by a fundamental lump}
+\begin{proposition}\label{factor}
+Let \(s=\sqrt{c/12}\), \(\zeta^0=s-i\alpha\beta/2\). Then
+\[
+ M(q_{c,\beta})=ds,\qquad F(z;q_{c,\beta})=\frac{z-\zeta^0}{z+\overline{\zeta^0}} .
+\]
+\end{proposition}
+\begin{proof}
+We first exhibit a zero for the unboosted lump. Write \(\tau=x^2+cy^2+3/c\). Then
+\[
+ (L_s+Q_c)\frac{x-i\sqrt c\,y-1/(2s)}{\tau}=0 .
+\]
+Indeed multiplication by \(\tau^2\) gives, for the affine numerator \(P\),
+\[\tau(2sP_x+i\alpha P_y)-2\tau_xP_x+
+ P(\tau_{xx}-2s\tau_x-i\alpha\tau_y)=0.\]
+The transpose null vector has the opposite constant in the numerator. The real part of the product is \(-Q_c/4\).
+
+The explicit vector above produces an actual zero. It lies in \(L^4\), and its product with \(Q_c\) lies in \(L^{4/3}\). Weak Young convolution maps \(L^{4/3}\) to \(L^4\) here, so the vector equals minus \(G_s\) applied to that product. Indeed the difference solves the free homogeneous equation by density and hence has Fourier support at the origin, impossible for a nonzero \(L^4\) function. Multiplying by \(|Q_c|^{1/2}\) supplies a nonzero kernel vector of \(I+A\).
+
+Direct polar integration gives
+\[
+ M(Q_c)=\frac{8\pi}{3}\sqrt c=d s,\quad
+ H(Q_c)=-c M(Q_c)/6=-\gamma M(Q_c)^3,\qquad c=12s^2.
+\]
+For the first identity at \(c=1\) integrate \(16\pi(9+r^2/2)/(r+3)^4\) on \(0<r<\infty\) with \(r=x^2+y^2\). For the second use the profile equation \(H'(Q_c)=-cQ_c\) and differentiate \(H(Q_c)=c^{3/2}H(Q_1)\). The profile equation follows by differentiating the rational formula, with \(DQ_c=2(\log\tau)_{xy}\), \(D^2Q_c=2(\log\tau)_{yy}\). These derivatives are in \(L^2\) and have the correct multipliers by differentiation. Thus the one exhibited zero is simple and exhausts all zeros.
+
+The harmonic function \(h\) in the preceding proof satisfies \(a h(a)\le\lim_{A\to\infty}A h(A)=0\). The zero-free quotient therefore has constant modulus one. It tends to one along the positive axis by the logarithmic series. This proves the formula for \(\beta=0\).
+
+The shear \(S_\beta\) is unitary on \(L^2\) and an isomorphism of \(E\) since \(D S_\beta=S_\beta(D+\beta)\). Substitution in \eqref{kp} gives the velocity in \eqref{profiles}. Indeed, \(D^2S_\beta=S_\beta(D^2+2\beta D+\beta^2)\) and the new transport terms cancel those from translation by \(tV(c,\beta)\). Moreover,
+\[
+ F(z;S_\beta q)=F(z+i\alpha\beta/2;q).
+\]
+Indeed the longitudinal frequencies are unchanged and the slopes increase by \(\beta\), both in the quadratic term and in the loop denominators after the unit-Jacobian frequency substitution. Equivalently use the sheared convolution kernel.
+\end{proof}
+
+\section{Separation and weak perturbations}\label{split}
+When a bounded perturbation is viewed from a moving lump, it can converge weakly to zero while retaining nonzero mass. Its determinant need not approach one. The product identity below keeps the determinant of this perturbation on both sides, allowing the local zeros to be compared.
+
+\begin{lemma}\label{separate}
+
+Let \(q_1,\ldots,q_N\) be fixed in \(L^2\), \(P_{j,k}\) pairwise diverging, \(U_k=\sum_j\T_{P_{j,k}}q_j\). Suppose \(h_k\) is bounded in \(L^2\) and \(\T_{-P_{j,k}}h_k\rightharpoonup h_j^*\) for each \(j\). Then locally uniformly for \(\Re z>0,\ t\in\mathbb C\),
+\begin{equation}\label{eq:split}
+ F(z;U_k+t h_k)\prod_j F(z;t h_j^*)-
+ F(z;t h_k)\prod_j F(z;q_j+t h_j^*)\longrightarrow0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+At any fixed \(z\) a cycle of length \(n\ge3\) with one fixed vertex weight is jointly sequentially continuous for weak \(L^2\) convergence of all other weights on bounded sets. Indeed in the wheel proof discard all index spans greater than \(D\), uniformly at exponentially small cost times a polynomial in \(D\). The fixed vertex's block sequence has small \(\ell^2\) tails, so only finitely many indices of every kernel are needed to any given accuracy. In detail, outside a kernel block window \([-B,B]\), either the span exceeds \(D\) or the fixed vertex index has absolute value greater than \(B-D\).
+
+Thus one can replace the kernels alone by their finite block sums. These bounded finite-measure functions can in turn be truncated to bounded spatial sets with arbitrarily small \(L^2\) error, hence small weak norm. Also truncate the fixed weight in space. Now all vertex variables contributing to the integral lie in a bounded set by connectedness. The product of the kernels there is in \(L^2\) on the product space. Approximation by finite sums of simple tensors proves the assertion. For a quadratic term with one fixed vertex just use its bounded multiplier.
+
+Expand each loop and cancel the pure perturbation terms. Translate one fixed profile to the origin. Contributions containing another center go to zero by weak convergence of translates, and all others converge to the corresponding centered terms. This gives \eqref{eq:split} first using the log series on a far right half-plane for bounded \(t\), then everywhere by local boundedness, normal families and the identity theorem.
+\end{proof}
+
+\subsection{Derivatives of the selected zeros}
+Take the profiles of Theorem~\ref{train}. Their target zeros \(z_j^0=\sqrt{c_j/12}-i\alpha\beta_j/2\) are distinct since equality of two such zeros would imply equality of the velocities. Choose pairwise disjoint closed disks in \(\HH\) about them.
+
+\begin{lemma}\label{contour}
+For all sufficiently separated centers and sufficiently small \(L^2\) perturbations, there is precisely one simple zero in each disk. The masses \(m_j(u)\) defined there are smooth real functionals with uniform bounds on each fixed number of derivatives. Denote the corresponding single-lump mass near \(q_j\) by \(\mu_j\). Then for the sequences of Lemma~\ref{separate} and \(l=0,1,2\),
+\begin{equation}\label{eq:localder}
+ \left.\partial_t^l m_j(U_k+t h_k)\right|_0\ \longrightarrow\
+ \left.\partial_t^l\mu_j(q_j+t h_j^*)\right|_0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+At zero perturbation \eqref{eq:split} gives convergence to the product of the individual factors. Its modulus has a positive lower bound on the contours. Bounded-set continuity and Rouch\'e's theorem give the count uniformly in the centers, since any failure would give a sequence with separation tending to infinity. For a disk \(B_j\) the formula
+\[
+ \zeta_j(u)=\frac{1}{2\pi i}\int_{\partial B_j}z\frac{\partial_z F(z;u)}{F(z;u)}\,dz
+\]
+gives the derivative bounds, including those for \(m_j=d\Re\zeta_j\).
+
+For small complex \(t\), the pure perturbation factors are uniformly close to one throughout the disks. Divide them out in \eqref{eq:split}, use the contour formula and Cauchy differentiation, then take real parts for real \(t\). Other lump factors have no zero in this disk. The same argument proves \eqref{eq:localder} for the complex zeros themselves. Thus the part of the perturbation with zero weak limit at each center makes no contribution to these second variations.
+\end{proof}
+
+\section{Recovering energy from the determinant}\label{recover}
+The determinant is defined for all \(L^2\) fields, whereas the known kernel theorem concerns a differential equation. The next proposition connects these two facts. Its second assertion is the essential regularity step. One cannot differentiate a pointwise asymptotic formula in a direction of unknown energy.
+
+Here and below \(a\) is real and sufficiently large for the mass ball under consideration. Put
+\[
+ \mathcal E_a(u)=48\pi\alpha a^2\left(\frac{M}{8\pi\alpha}
+                                      +a\log|F(a;u)|\right).
+\]
+
+\begin{proposition}\label{regular}
+
+For real energy fields, \(\mathcal E_a\to H\), also through the first two variations along any fixed real energy directions. For a fixed lump \(q\) and real \(h\in L^2\),
+\begin{equation}\label{eq:roughbound}
+ \limsup_{a\to\infty} \mathcal E_a''(q)[h,h]<\infty
+                   \quad\Longrightarrow\quad h\in E.
+\end{equation}
+\end{proposition}
+
+\subsection{Positive harmonic measure and a uniform bound}
+
+The nonnegative harmonic function \(h\) in the proof of Proposition~\ref{charge} is a Poisson integral
+\(h(a)=\int a/(a^2+t^2)\,d\nu(t)\) on the positive real axis, with \(\nu\) a finite positive measure. Indeed by the disk Poisson representation for positive harmonic functions transferred to the half-plane there can also be a nonnegative multiple of \(a\), excluded here by the finite limit of \(a h(a)\), and monotone convergence gives the total mass. Thus its contribution to \(\mathcal E_a/(48\pi\alpha)\) after cancellation of the leading term is
+\(\int a^2t^2/(a^2+t^2)\,d\nu\). A zero \(s+ib\) contributes
+\[
+ \begin{aligned} Z_a(s,b)&=a^2\left(2s-\tfrac a2\log\frac{(a+s)^2+b^2}{(a-s)^2+b^2}\right)
+ \\ &=2s\frac{a^2 b^2}{a^2+b^2}+O(s^3),\qquad
+ Z_\infty(s,b)=2sb^2-2s^3/3 .\end{aligned}
+\]
+
+Here \(Z_\infty\) denotes the limit for fixed \(s,b\). The \(O(s^3)\) error is uniform for \(a>2s\), by expansion in \(s/a\) with third derivative bounded uniformly in \(b/a\). Thus for every real mass datum and sufficiently large \(a\),
+\begin{equation}\label{finite}
+ \frac{\mathcal E_a(u)}{48\pi\alpha}
+ =\int\frac{a^2t^2}{a^2+t^2}\,d\nu(t)+\sum_{\rm all}Z_a(s_j,b_j).
+\end{equation}
+The measure includes any singular part. In particular \(\nu(\R)=M/(8\pi\alpha)-2\sum_{\rm all}s_j\).
+
+For the smooth class in \eqref{eq:expansion}, Fatou after adding \(C s^3\) to each zero term bounds
+\(\int t^2d\nu+\sum 2sb^2\le C(|H|+M^3)\).
+Consequently
+\begin{equation}\label{eq:uniform}
+ |\mathcal E_a(u)|\le C(|H(u)|+M(u)^3),\qquad a>C_0 M(u),
+\end{equation}
+first on that class, then on \(E\) by density at fixed \(a\), with \(C_0\) an absolute sufficiently large constant.
+
+\subsection{Control of individual homogeneous terms}
+
+Let \(P_{n,a}\) denote the homogeneous term of degree \(n\) in \(\mathcal E_a\). The quadratic term is
+\begin{equation}\label{eq:symbol}
+ \begin{aligned} P_{2,a}&=6a^2\int |\widehat u|^2\int_{-1}^1
+ \frac{(\theta\xi+\alpha m)^2}{4a^2+(\theta\xi+\alpha m)^2}\frac{d\theta}2\,d\mu
+ \\ &\asymp \int \min(a^2,\xi^2+m^2)|\widehat u|^2\,d\mu .\end{aligned}
+\end{equation}
+For the lower bound use the maximum denominator and the exact quadratic average. For \(n\ge3\),
+\(|P_{n,a}|\le C^n a^{3-n/2}\|u\|_2^n\) by the cycles, also for their symmetric multilinear forms after increasing \(C\) by polarization. In particular degrees at least seven vanish uniformly on bounded \(L^2\) sets as \(a\to\infty\), also after any two derivatives on such sets.
+
+For \(\|u\|_2\le1\), \(K(u)=(\|u_x\|_2^2+\|Du\|_2^2)^{1/2}\le N\), \(N\ge1\), and \(a\ge C_1 N\), we have
+\begin{equation}\label{eq:polynomial}
+ |P_{n,a}(u)|\le C N^{3-n/2},\quad 2\le n\le6.
+\end{equation}
+To see this, set \(v(x,y)=N^{-3/2}u(x/N,y/N^2)\). Then \(\|v\|_2=\|u\|_2\) and \(K(v)=K(u)/N\). The energy embedding gives \(\|u\|_3^3=N^{3/2}\|v\|_3^3\lesssim N^{3/2}\). Apply \eqref{eq:uniform} to \(t\sqrt N\,u\) for \(|t|\le1\). The tail from degree seven and the full expression are each \(O(N^3)\), so each coefficient of the remaining polynomial in \(t\) is \(O(N^3)\) by finite-dimensional norm equivalence. By polarization, the same bound up to a fixed factor holds for multilinear evaluations on this ball.
+
+On the dense class of Lemma~\ref{exp} the limits of the quadratic and cubic terms are \(K^2/2\) and \(-\int u^3\), respectively, and the next three terms tend to zero. This follows by evaluating the polynomial at distinct scalar multiples and inverting the resulting finite system. The uniform polarized bounds extend each limit to fixed energy inputs. This proves the first part of Proposition~\ref{regular}.
+
+\subsection{The cubic multiplier near resonance}
+
+We claim that
+\begin{equation}\label{eq:cubic}
+ |P_{3,a}(q,h,h)|\lesssim \|\widehat q\|_{L^1(d\mu)}\|h\|_2^2
+\end{equation}
+in polarized notation. The lump has integrable Fourier transform by ordinary isotropic Sobolev regularity. To verify \eqref{eq:cubic}, write \(w_j\) for the inner segment average in \(T_2\), and take three input frequencies summing to zero. By the cubic conservation identity above the symmetrized multiplier for \(T_3\), away from the surface \(\Omega=\sum_j\omega_j=0\), is
+\[
+                 \frac{3}{4\pi\alpha}\frac{\sum_j\xi_j w_j}{\Omega}.
+\]
+This follows by polarizing the trilinear identity on smooth band inputs, since the linear derivative multiplies by \(i\Omega\) and the quadratic field gives \(i\sum\xi_j w_j/(4\pi\alpha)\) in \(dT_2[Y_2]/2\). The original multiplier is locally integrable off the input axes by the loop calculation, so there is no term supported on the null resonance surface.
+
+Put \(A_j^\pm=a+i(\alpha m_j\pm\xi_j)/2\), where here \(m_j=\eta_j/\xi_j\) denotes a slope only. Then
+\[
+ i\sum\xi_j w_j=\sum(\log A_j^+-\log A_j^-),\qquad
+ \prod A_j^+-\prod A_j^-=-i\Omega/12.
+\]
+The second identity uses \(\sum\xi_j=\sum\xi_j m_j=0\).
+
+If \(|\Omega|\le a^3\), the product ratio lies within \(1/12\) of one. The sum of principal logarithm differences is its small logarithm by continuity under \((\xi,\eta)\mapsto(\lambda\xi,\lambda^2\eta)\) from \(\lambda=0\) to 1. Otherwise its imaginary part is bounded by \(3\pi\), its real part in absolute value by \(\log(1+|\Omega|/(12a^3))\) using both ratio directions. Consequently \(\big|\sum_j\xi_j w_j\big|\lesssim|\Omega|/a^3\) in both regions. At resonance the quotient has a removable singularity away from the input axes, with
+\[
+ \lim_{\Omega\to0}\frac{\sum_j\xi_j w_j}{\Omega}
+ =-\frac{1}{12\prod_j A_j^-}
+\]
+evaluated at the limiting frequencies. Thus the symmetrized multiplier is \(O(a^{-3})\). Young's inequality and approximation prove \eqref{eq:cubic}.
+
+\subsection{A rough direction with bounded second variation}
+
+To prove \eqref{eq:roughbound}, normalize \(\|h\|_2=1\), set \(N=1+\sqrt{P_{2,a}(h)}=o(a)\) by dominated convergence after division by \(a\), and split \(h\) at \(\xi^2+m^2=a^2\). The low part has \(K\lesssim N\), the high part norm \(O(N/a)\). For degrees four to six the terms with two low directions and the remaining inputs \(q\) cost \(O_q(N)\) by \eqref{eq:polynomial}, increasing the radius by a fixed factor. Any term with a high direction costs \(O_q(a^{3-n/2}N/a)=O_q(N)\) by the crude bound. The cubic costs \(O_q(1)\) by \eqref{eq:cubic}. Hence \(\mathcal E_a''(q)[h,h]=2P_{2,a}(h)+O_q(N)\). Boundedness above forces bounded \(N\), so \eqref{eq:symbol} gives \eqref{eq:roughbound}.
+
+This completes the proof of Proposition~\ref{regular}.
+
+\begin{corollary}[Energy identity]\label{mom}
+
+For every real field in \(E\) we have
+\begin{equation}\label{eq:moment}
+ H=48\pi\alpha\left(\int t^2d\nu+\sum_{\rm all}(2s b^2-2s^3/3)\right).
+\end{equation}
+
+\end{corollary}
+\begin{proof}
+Apply Fatou's lemma to \eqref{finite} after adding \(Cs_j^3\) to each zero term. By \eqref{eq:uniform} and \(\sum s_j^3<\infty\), both \(\int t^2\,d\nu\) and \(\sum s_j b_j^2\) are finite. The bound \(|Z_a(s,b)|\le 2sb^2+Cs^3\) allows dominated convergence. Proposition~\ref{regular} gives \eqref{eq:moment}.
+\end{proof}
+
+\section{Coercivity and orbital stability}\label{stable}
+\subsection{Two conserved functionals}
+For each disk of Section~\ref{split} let \(\zeta_j(u)=s_j(u)+ib_j(u)\) be its unique zero on the neighborhood under consideration, and write \(m_j(u)=d s_j(u)\). Define
+\[
+ \begin{aligned}
+ \Phi(s+ib)&=48\pi\alpha(2sb^2-2s^3/3),\qquad R=M-\sum_j m_j,\\
+ \mathcal J_0&=R+\sum_j|\zeta_j-z_j^0|^2,\qquad
+ \mathcal J_1=\mathcal J_0+H-\sum_j\Phi(\zeta_j).
+ \end{aligned}
+\]
+Here both coordinates of each zero are allowed to vary, even when the reference boost vanishes. By \eqref{eq:moment} the omitted zeros and the harmonic measure give
+\begin{equation}\label{omit}
+ H-\sum_j\Phi(\zeta_j)\ge-\gamma R^3 .
+\end{equation}
+Indeed the total mass of the omitted zeros is at most \(R\), and only their negative cubic terms can lower the energy. Both functionals vanish at a single reference lump when only its zero is selected. They have a local minimum there since \(R\ge0\) and \(R-\gamma R^3\ge0\) for small \(R\). Along any energy direction through this lump, \(R=O(t^2)\) at displacement \(t\). Thus the extra term in \(\mathcal J_1\) has nonnegative Hessian there by \eqref{omit}.
+
+\subsection{The kernel at a single lump}
+\begin{lemma}\label{null}
+For \(q=Q_c\) and \(h\in L^2\),
+\begin{equation}\label{eq:kernel}
+ \mathcal J_0''(q)[h,h]=0\quad\Longrightarrow\quad
+ h\in\operatorname{span}\{q_x,q_y\}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write \(\mu=d\Re\zeta\) for the selected mass. Since \(R\) and the squared displacement each have a minimum at \(q\), a null vector for their sum is a null vector for each Hessian.
+
+Thus \(\zeta'[h]=0\) and \(R(q+t h)=o(t^2)\), so \(\mu''[h,h]=2\|h\|_2^2\), \(\langle q,h\rangle=0\).
+
+For each fixed sufficiently large \(a\), the harmonic and all other zero contributions to \(\mathcal E_a(q+t h)\) are \(O_a(R(q+t h))\) by the finite-parameter formulas. These formulas before the second moment bound hold for every real \(L^2\) field, by the leading expansion. Indeed the omitted measure has mass at most \(R/(8\pi\alpha)\) and the omitted zeros have total real part at most \(R/d\). The retained contribution is \(48\pi\alpha Z_a(\Re\zeta,\Im\zeta)\). Its second variation tends to
+\[
+             -96\pi\alpha s^2\,\mu''[h,h]/d=-c\|h\|_2^2 ,
+\]
+using \(\zeta'[h]=0\), \(b=0\) at the base point, and differentiating the explicit logarithm in \(s\). Thus \eqref{eq:roughbound} gives \(h\in E\) and \(\langle (H''(q)+c)h,h\rangle=0\).
+
+For completeness, the form \(L=H''(q)+c=-\partial_x^2+D^2+c-6q\) is nonnegative on \(q^\perp\cap E\) by \eqref{eq:charge} with no retained zeros, applied to \(H+\gamma M^3\) at its minimum \(q\), using \(6\gamma M(q)^2=c\). Polarization therefore gives \(Lh=\lambda q\) in the form sense. Pair with \(\partial_c Q_c\), which satisfies \(L\partial_c Q_c=-q\) and has nonzero pairing with \(q\). This forces \(\lambda=0\).
+
+We check the hypotheses of Liu and Wei~\cite[Theorem~1]{LW}. The form equation gives
+\[
+ \widehat h=\frac{6\widehat{qh}}{c+\xi^2+m^2}.
+\]
+Since \(\xi^2+m^2\ge2|\eta|\), the multiplier gains at least one isotropic Sobolev derivative. All derivatives of \(q\) are bounded, so iteration and Sobolev embedding imply that \(h\) is smooth and tends to zero at spatial infinity. Applying \(-\partial_x^2\) to the form equation gives
+\[
+ \partial_x^2(h_{xx}-ch+6qh)-h_{yy}=0 .
+\]
+In the variables \((\sqrt c\,x,cy)\) this is precisely the unit-speed equation of their theorem. Its decaying kernel is spanned by the translations, proving \eqref{eq:kernel}. Conversely, translation invariance and stationarity put both derivatives in the kernel.
+\end{proof}
+
+By the shear identity in the proof of Proposition~\ref{factor}, the single-lump functional \(\mathcal J_0\) at \(q_{c,\beta}\) is conjugate to the unboosted functional by \(S_\beta\). This shear takes the translation span onto the new translation span. Together with \eqref{omit} this identifies the same kernel for both Hessians in their respective spaces.
+
+\subsection{A uniform estimate at several centers}
+\begin{lemma}\label{coercive}
+
+Let \(U=\sum\T_{P_j}q_j\), with \(D_*=\min_{j\ne k}|P_j-P_k|\), interpreted as \(+\infty\) for a single lump. There exist \(b_i>0\) such that for large \(D_*\),
+\begin{equation}\label{eq:coercivity}
+ \mathcal J_i''(U)[h,h]\ge b_i\|h\|_{X_i}^2
+ \quad\text{if}\quad
+ \langle h,\T_{P_j}\partial_l q_j\rangle=0\quad(j\le N,\ l=x,y).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Suppose there is a sequence of unit vectors satisfying the conditions, with separation tending to infinity and limsup of the forms at most zero. Take weak limits \(h_j^*\) at each center in \(X_i\). Subtract their translates from the sequence to get a remainder \(w_k\). Squared norms split up to \(o(1)\) by weak convergence and separation, also for each separate graph component. By \eqref{eq:localder}, including its complex-zero version, every zero contribution converges to the sum of its single-center variations. For \(i=1\), the cubic Hessian term \(-6\int U h^2\) splits by local compactness and decay of \(q_j\).
+
+Thus the form equals the sum of the single-lump forms at \(h_j^*\) plus
+\[
+ \begin{cases}
+ 2\|w_k\|_2^2+o(1),& i=0,\\
+ 2\|w_k\|_2^2+K(w_k)^2+o(1),& i=1,
+ \end{cases}
+\]
+where \(i=0,1\) is the topology index. Every centered form is nonnegative and vanishes only on translation directions by \eqref{eq:kernel} and the nonnegative additional form for \(i=1\). The orthogonality passes to the limits, so all limits vanish and the remainder contradicts unit norm. The same proof at a fixed single lump uses Lemma~\ref{contour} with one profile.
+\end{proof}
+
+There is a function \(\delta(L)\downarrow0\) such that for \(D_*\ge L\),
+\[
+ |\mathcal J_i(U)|+\|\mathcal J_i'(U)\|_{X_i^*}\le \delta(L).
+\]
+Indeed the values split by \eqref{eq:localder} and translation separation. For the first derivatives test on any sequence of unit vectors, pass to centered weak limits, and use \eqref{eq:localder} and the stationarity at each individual lump. Cross terms of the cubic gradient tend to zero in \(L^2\) by decay. All derivatives through order three are bounded on a fixed small tube in \(X_i\) by the contour bounds and energy embedding. Taylor's theorem and \eqref{eq:coercivity} therefore give, for small orthogonal \(r\),
+\begin{equation}\label{eq:taylor}
+ b\|r\|_{X_i}^2-C \delta(L)\le \mathcal J_i(U+r)
+ \le C\|r\|_{X_i}^2+C \delta(L).
+\end{equation}
+Here one may increase \(\delta(L)\) to absorb the small gradient term by Young's inequality. The upper estimate also holds without orthogonality. Constants here and below may depend on the fixed profile list.
+
+\subsection{Modulation and continuation}
+\begin{proof}[Proof of Theorem~\ref{train}]
+
+Enforce the \(2N\) orthogonality conditions in \eqref{eq:coercivity} on \(r=u-U\). The Jacobian in the center variables is the Gram matrix of the translated derivatives up to an error \(O(\|r\|_2)\). At large separation it is uniformly invertible by the positive definite single-lump blocks and vanishing cross pairings. Second derivatives of the constraint map in the centers are uniformly bounded on bounded mass sets. The implicit function theorem (or contraction with the inverse Jacobian at the base centers on a uniformly small ball) gives centers initially within \(C\epsilon\) of the given ones and a locally unique continuous continuation while the error stays small and separation large. The initial error in either topology is still \(O(\epsilon)\), since profile derivatives belong to \(E\).
+
+For each translated test \(\phi=\T_{P_j}\partial_l q_j\), the equation gives a continuous time derivative of \(\langle u,\phi\rangle\) at fixed centers. The linear pairing is bounded by \(\|u\|_2\|(\partial_x^3-\partial_x^{-1}\partial_y^2)\phi\|_2\), and the nonlinear one uses \(3\int u^2\phi_x\). The test is admissible by the rational formulas for \(D^2q_j\) and smoothness, or by Fourier truncation with convergence also of \(\phi_x\) in sup norm. These pairings are locally Lipschitz in \(L^2\) on bounded sets.
+
+Evaluating the vector field of \eqref{kp} at \(U\) gives
+\[
+ -\sum_j\T_{P_j}(V_j\cdot\nabla q_j)
+ -6\sum_{j<k}\partial_x\big((\T_{P_j}q_j)(\T_{P_k}q_k)\big).
+\]
+The pairings of the interaction terms with the tests tend uniformly to zero as the separation increases, by decay. Differentiating the constraints and inverting the same Jacobian gives
+\[
+               \max_j|P'_j-V_j|\le C\|r\|_2+o_{D_*\to\infty}(1).
+\]
+This argument uses no energy bound on the error, and gives \(C^1\) dependence on time by the implicit function theorem.
+
+On the interval where separation exceeds \(L/2\) and the modulated error stays inside a fixed small tube, \eqref{eq:conserved}, mass and (for \(i=1\)) energy conservation make \(\mathcal J_i\) constant. For strong limits, \eqref{eq:conserved} and mass pass by continuity, as does the tested equation. Estimate \eqref{eq:taylor} yields \(\|r\|_{X_i}\le C(\epsilon+\sqrt{\delta(L/2)})\). Choose the initial bounds to make this strictly smaller than the tube radius and each velocity error smaller than a quarter of the least projected velocity gap when \(N>1\). Then \(e\cdot(P'_{j+1}-P'_j)\ge\Delta_j/2\), with initial gap at least \(L-C\epsilon\). At a finite endpoint bounded velocities give limiting centers and continuity gives the strict tube bounds, so the implicit functions extend.
+
+Taking \(\rho(L)\) to dominate \(C\sqrt{\delta(L/2)}\) and the uniform interaction error gives \eqref{orb}. For one lump the value and gradient at the reference profile vanish exactly and there are no interactions. This gives \(\rho=0\).
+\end{proof}
+
+\section{The obstruction to finite resolution}\label{obstruction}
+\subsection{Insertion of a simple zero}
+\begin{lemma}\label{many}
+In each of real \(E\) and real \(L^2\), the fields with infinitely many simple zeros of \(F\) in \(\HH\) form a dense \(G_\delta\).
+\end{lemma}
+\begin{proof}
+First the set with at least \(n\) distinct simple zeros is open by disjoint disks and Rouch\'e. To show density inductively, take a field with \(n-1\) such zeros in any given ball. Choose a sufficiently small positive \(s\) not a zero of its determinant, so that adding any translate of \(Q_{12s^2}\) stays in the ball, by the mass and energy norm scaling. The determinants for a diverging translate converge locally uniformly to the product by \eqref{eq:split}, at \(t=0\) with the two fixed profiles. The product has at least \(n\) distinct simple zeros, so the same holds at large finite separation. Start at \(n=0\) and use Baire's theorem.
+\end{proof}
+
+\subsection{The determinant of free radiation}
+\begin{lemma}\label{free}
+For every real \(f\in L^2\), as \(|t|\to\infty\),
+\[
+ F(z;S(t)f)\longrightarrow \exp(-T_2(z;f)/2)
+\]
+locally uniformly on \(\HH\). Moreover \(\T_{P(t)}S(t)f\rightharpoonup0\) in \(L^2\) for arbitrary translations.
+\end{lemma}
+\begin{proof}
+The quadratic term is constant. For every \(n\ge3\) the loop of smooth compact Fourier inputs away from the axes has an integrable amplitude by the loop bound in frequency variables. Its phase \(\sum\omega_j\) on the zero-sum hyperplane has nonzero gradient almost everywhere, since one transverse derivative is \(2(\eta_1/\xi_1-\eta_n/\xi_n)\) and these slopes agree on a null set for \(n\ge3\). Local changes of variables to that phase, approximation by finitely many charts in the integral and the Riemann--Lebesgue lemma give decay. Use density and the cycle bounds, then the log series for large real part and normal families as in \eqref{eq:split}. Also every sequence of translates of \(S(t)f\) tends weakly to zero. On compact Fourier supports away from \(\xi=0\), van der Corput in \(\eta\) uses \(2t/\xi\), uniformly under linear phase shifts. Use smooth test functions and density.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{generic}]
+Take the sets of Lemma~\ref{many}. Suppose \eqref{res} holds. Apply Lemma~\ref{separate} with perturbation \(S(t_k)f\) and scalar parameter one. By Lemma~\ref{free} its weak limit at every center is zero. The \(L^2\) error disappears by bounded-set continuity of \(F\). Conservation now forces
+\[
+ F(z;u(0))=\exp(-T_2(z;f)/2)\prod_{j=1}^J F(z;S_{\beta_j}Q_{c_j}).
+\]
+
+By Proposition~\ref{factor} the right side has exactly \(J\) zeros counted with multiplicity, even if some parameters coincide. This contradicts Lemma~\ref{many}. Conservation passes to strong mass limits by continuity, so the argument applies there as well.
+\end{proof}
+
+\section{Frequency bounds and rough limits}\label{rough}
+The logarithm of the determinant controls the high-frequency tails of energy solutions without a uniform bound on the energy. We record precisely the compactness this gives.
+
+\begin{proposition}\label{tight}
+If a family of energy solutions \(u_n\) has relatively compact initial data in \(L^2\), then
+\begin{equation}\label{eq:tight}
+ \lim_{A\to\infty}\sup_{n,t}\int_{\xi^2+(\eta/\xi)^2>A^2}
+                    |\widehat u_n(t)|^2\,d\mu=0 .
+\end{equation}
+
+If \(u_n(0)\to u_0\) in \(L^2\), some subsequence converges in \(C_{\rm loc}(\R;L^2_{\rm loc})\) and weakly in \(L^2\) at each time to \(u\in C(\R;L^2)\) with \(u(0)=u_0\), \(M(u(t))\le M(u_0)\), satisfying
+\[
+ \partial_x\big(u_t+u_{xxx}+3(u^2)_x\big)-u_{yy}=0
+\]
+in distributions.
+\end{proposition}
+\begin{proof}
+On a bounded real mass ball, the log series and \eqref{eq:symbol} give uniformly
+\[
+ \frac{M}{8\pi\alpha}+a\log |F(a;u)|
+ =\frac{1}{8\pi\alpha}\int (1-\Re(a w))|\widehat u|^2\,d\mu
+   +O_M(a^{-1/2}),
+\]
+where \(w\) is the inner segment average. If \(u_n(0)\) range over a relatively compact subset of \(L^2\), the left side tends uniformly to zero as \(a\to\infty\) initially, by compactness and dominated convergence. By \eqref{eq:conserved} this holds uniformly in all real times. The lower estimate in \eqref{eq:symbol}, divided by the scale factor, gives \eqref{eq:tight}.
+
+For any fixed \(A\), on \(\xi^2+m^2\le A^2\), the linear phase is bounded and the forcing has Fourier magnitude at most \(3A M\), on a set of finite measure. Duhamel and \eqref{eq:tight} give uniform time equicontinuity in \(L^2\). Fourier tails give spatial local compactness, so subsequences converge in \(C_{\rm loc}(\mathbb R_t;L^2_{\rm loc})\) and weakly in \(L^2\) at each time. Their limits are strongly continuous in global \(L^2\) by lower semicontinuity of the common modulus, with mass at most the initial mass, and solve the differentiated KP-I equation distributionally by local convergence of the squares. They also satisfy the mild equation projected to every bounded frequency region away from \(\xi=0\), by testing Duhamel first with compactly supported smooth Fourier tests there and using the mass bound to discard spatial tails of the tests.
+\end{proof}
+Density supplies such approximants for every \(u_0\in L^2\). Frequency tightness alone does not rule out escape of mass in space. We infer neither mass equality nor convergence in the global strong topology, and we do not assert uniqueness of this distributional limit.
+
+\subsection{Intermediate regularity}
+
+Here is a useful further consequence of \eqref{eq:uniform}--\eqref{eq:cubic}. On each bounded mass ball, for all sufficiently large \(a\), writing \(N=1+\sqrt{P_{2,a}(u)}\), one has
+\begin{equation}\label{eq:scale}
+ |\mathcal E_a(u)-P_{2,a}(u)|\lesssim_M N^{3/2}.
+\end{equation}
+Indeed \(N\lesssim_M a\). If \(a<C_M N\), use the crude cycle bounds. Otherwise split at the scale in \eqref{eq:symbol} and apply \eqref{eq:polynomial} to the low part with adjusted constants. Terms of degrees four to six with a high input cost \(O_M(N)\) as in \eqref{eq:roughbound}. At degree three two or more high inputs cost \(O_M(N^2/\sqrt a)\) by the crude bound. With exactly one high input use the bounded symmetrized multiplier, the high norm \(O(N/a)\), and one low Fourier \(L^1\) norm \(O(\sqrt a N)\) by Cauchy--Schwarz with weight \(1+\xi^2+m^2\) in the scale ball. This proves \eqref{eq:scale}.
+
+In particular, a real \(L^2\) field belongs to \(E\) if and only if \(\mathcal E_a\) is bounded above for all sufficiently large \(a\). Indeed, \eqref{eq:scale} then bounds \(P_{2,a}\), and \eqref{eq:symbol} and monotone convergence give finite energy. The converse follows from \eqref{eq:uniform}. Also for every \(0<\sigma<1\), integration of \eqref{eq:symbol} with weight \(a^{2\sigma-3}\,da\) from a fixed large mass-dependent scale to infinity and \eqref{eq:scale} give uniform-in-time bounds for
+\[\int(1+\xi^2+m^2)^\sigma |\widehat u(t)|^2\,d\mu\]
+in terms of the initial such norm for energy solutions. Indeed the integral of \(\min(a^2,\rho^2)\) against this weight is comparable to \(\rho^{2\sigma}\) above the starting scale, and \(N^{3/2}\le\delta N^2+C_\delta\) absorbs the error.
+
+\appendix
+\section{Line waves near the upper transverse endpoint}\label{line}
+The line wave has infinite plane mass, so the determinant argument does not apply. Rousset and Tzvetkov~\cite{RT} proved nonlinear transverse instability for localized perturbations. Here we examine how the bandwidth of a packet affects the argument as its growth rate tends to zero.
+
+Use \(X=x-4t\), \(K=2\operatorname{sech}^2 X\). We give two fixed-size departures in the plane perturbation norm. The first has \emph{exact} initial packet support and exceptionally narrow bandwidth. The second has polynomial bandwidth for its leading packet and an explicit nonlinear correction at time zero.
+
+For positive \(k\) near \(\sqrt3(1-h)\), let
+\[
+ p=p(k)=\sqrt{1-k/\sqrt3},\quad \lambda=4p(1-p^2),\qquad
+ f_k(X)=2\partial_X^2(e^{pX}\operatorname{sech}X).
+\]
+Use conjugate frequencies to make real fields. The growing modes \(e^{-iky+\lambda t} f_k\) solve the linearized equation in the moving frame. For example in the bilinear polynomial
+\[
+ P(d,e,l)=d^4-4d^2+dl-e^2
+\]
+the cross terms of \(\cosh X\) with \(e^{pX-iky+\lambda t}\) vanish at \(d=p\pm1\). Here a sum or integral of exponentials \(\tau\) obeys the bilinear identity if its double product weighted by \(P\) of the exponent differences vanishes. Division by \(2\tau^2\) yields
+\((\log\tau)_{XXXX}+6(\log\tau)_{XX}^2-4(\log\tau)_{XX}+(\log\tau)_{Xt}-(\log\tau)_{yy}=0\).
+Applying \(2\partial_X\) gives the moving-frame equation for \(2\partial_X^2\log\tau\), with primitive \(2\partial_X\partial_y\log\tau\).
+
+\subsection{An initial perturbation supported on the growing band}
+
+Fix \(B>0\) and let \(h\downarrow0\). Choose a nonzero smooth Fourier bump of width \(\delta=\exp(-1/h^2)\) centered at \(\sqrt3(1-h)\). Form the real growing packet \(w\) by integrating the modes against this bump and adding the conjugate, normalized to \(\|w(0)\|_E=h^B\). Both frequency intervals lie in \(\big||k|/\sqrt3-(1-h)\big|\le h/16\). Fix a small constant \(d_0>0\) independent of \(h\), and stop at \(\|w(T)\|_E=d_0\). By transverse Plancherel, the uniform estimate \(\lambda=(4+o(1))\sqrt h\) on the support gives \(T\asymp_B h^{-1/2}\log(1/h)\). For every fixed integer \(j\ge0\),
+\[
+ \sup_{[0,T]}\|w\|_{H^j}\le C_j d_0,\qquad
+ \sup_{[0,T]}\|w\|_{W^{j,\infty}}\le C_j d_0\sqrt\delta .
+\]
+Indeed all profile derivatives are exponentially localized uniformly as \(p\to0\), the profile \(L^2_X\) norm stays bounded below, and its first primitive is also exponentially localized. The second bound uses Cauchy--Schwarz on the two short frequency intervals.
+
+Write the exact perturbation as \(w+e\), so
+\[
+ e_t=(4\partial_X-\partial_X^3+\partial_X^{-1}\partial_y^2)e
+       -6\partial_X(Ke)-3\partial_X(e^2+2we+w^2),\qquad e(0)=0 .
+\]
+For \(s=6\), \(Y^2=\|e\|_{H^s}^2+\|De\|_2^2\) satisfies
+\[
+                         Y'\le C(Y+Y^2+\sqrt\delta).
+\]
+Indeed the free part is skew. In derivatives through order \(s\), integrate the top transport term by parts once, with coefficients \(K,w,e\) having bounded first derivatives controlled by \(C(1+Y)\). In the other quadratic terms with derivatives on both factors, one factor has order at most \(\lfloor(s+1)/2\rfloor\) and is bounded in sup norm by Sobolev embedding. The \(w^2\) forcing uses the two displayed estimates through \(s+1\). For the last graph component use \(D\partial_X=\partial_y\) on the products. Thus throughout this interval \(Y\le C\sqrt\delta\exp(CT)=o(h^m)\) for every fixed \(m>0\) by a bootstrap at \(Y=1\).
+
+For an existence justification project the error equation and unknown onto \(1/R\le|\xi|\le R,\ |\eta|\le R\), leaving \(K,w\) unprojected in its coefficients and source. The projected ODE is locally Lipschitz on the band, and the estimates are unchanged by self-adjointness, so it reaches \(T\). Written as an unprojected equation its forcing error in \(L^2\) is \(O(R^{-1})\) uniformly, since the products are bounded in \(H^s\) and there is an outer \(\partial_X\) at low longitudinal frequency. Differences therefore converge in \(C_tL^2\) for fixed \(h,T\) by the transport estimate with uniformly Lipschitz coefficients. Interpolation gives convergence through \(H^{s-1}\), and the mild equation after applying \(D\) gives convergence in \(C_tL^2\) of that component by strong convergence of the projections on the differentiated products. The limit satisfies the bound by lower semicontinuity, solves the equation and is unique in this regularity class by the same difference estimate. Consequently
+\[
+                  \|(u-K)(T)\|_E\ge d_0-o(1).
+\]
+The same construction yields a positive \(L^2\) lower bound by uniform equivalence on the linear packet. No finite-energy translation of the entire plane line is being varied. Distinct constant translates differ by infinite plane mass. This is a norm estimate and gives no pointwise lower bound.
+
+\subsection{An exact family with polynomial bandwidth}
+
+For a second construction take \(\delta=h^2\), restricting to sufficiently small \(h\). Integrals below are over the same positive frequency window of width \(\delta\). With a smooth amplitude \(b\), set
+\[
+ \psi(X,y,t)=e^X+\int b(k)e^{pX-iky+\lambda t}\,dk,\qquad
+ \tau=1+2\int_{-\infty}^X|\psi(S,y,t)|^2\,dS .
+\]
+This is positive and gives an exact solution \(u=2(\log\tau)_{XX}\). To verify, include the atom \(p=1\) and write
+\(E_{pq}=(p+q,i\sqrt3(p^2-q^2),4(p+q-p^3-q^3))\).
+The product terms have coefficients \(2/(p+q)\) times their two amplitudes. The two identities
+\[
+ P(E_{pq})=0,\qquad
+ P(E_{pq}-E_{rs})=12(p+q)(r+s)(p-r)(s-q)
+\]
+follow by polynomial multiplication. Thus pairing the two assignments of the conjugate indices \(q,s\) cancels the four-amplitude terms. Compact parameter support away from zero for fixed \(h\) justifies all expansions.
+
+Put \(A(t)=\|b e^{\lambda t}\|_{L^2_k}\) and \(\tau/(1+e^{2X})=1+L+B_2\). The linear term is
+\[
+ L=2\Re\int \frac{b(k)}{1+p}e^{pX-iky+\lambda t}\operatorname{sech}X\,dk .
+\]
+It gives a leading perturbation \(2L_{XX}\) with \(E\) and \(L^2\) norms comparable to \(A\). For derivatives in \(X,y\) of total order at most three, \(L\) has \(L^2\) bounds \(C A\) and sup bounds \(C\sqrt\delta A\). The quadratic term is the double integral with denominator \((p+q)(1+e^{2X})\), numerator twice the two packet factors at \(X\), the second conjugated. The same derivatives have bounds
+\[
+ \|B_2\|_{H^3}\le C h^{-3/4}\sqrt\delta\, A^2,
+ \qquad \|B_2\|_{W^{3,\infty}}\le C h^{-1/2}\delta A^2 .
+\]
+Indeed \(p+q\asymp\sqrt h\), and the spatial factor is bounded by \(C e^{-c\sqrt h |X|}\), also after these derivatives. The transverse transform at each \(X\) is dominated by a convolution of the two absolute amplitudes times these bounds. Apply \(L^1*L^2\) and \(L^1*L^1\), using the width for the \(L^1\) factors, and integrate in \(X\) for the first bound.
+
+For \(A\le1\), the logarithm of the ratio therefore differs from \(L\) by at most \(C h^{1/4}A^2\) in \(H^3\), by the product rule and the small sup bounds. Applying \(2\partial_X^2\), including its \(D\) component \(2\partial_X\partial_y\), gives this same error bound in \(E\). Normalize the leading initial term to \(h^B\), stop when \(A\) reaches a fixed small constant, and the same time scale gives fixed departure. An exact initial norm \(h^B\) for the completed perturbation can be obtained by continuity in the initial amplitude between half and twice this normalization. The full initial data here include frequencies outside the linear window. Neither construction asserts an instability for an isolated endpoint frequency of zero plane measure.
+
+\section*{Scope of the computational checks}
+The accompanying script checks rational instances of the Lax and lump identities, the wheel ranks through length seven and the three-frequency product identity, including resonances. It also tests finite quadratures, projected volume bounds, scalar weights and identities for Appendix~\ref{line}. An optional numerical experiment compares projected volumes for \(Q_1\) and for \(Q_1\) plus a translate of \(Q_4\) with the predicted moduli. These finite checks play no role in the proofs of the continuum estimates, compactness or stability.
+
+\clearpage
+\section*{Author contributions and use of AI}
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{9}
+\bibitem{CZ} S. Chakravarty and M. Zowada,
+\doi{10.1088/1751-8121/ac37e7}{Dynamics of KPI lumps},
+\emph{J. Phys. A} \textbf{55} (2022), no.~19, 195701.
+
+\bibitem{DLP} S. Donmazov, J. Liu and P. Perry,
+Large-time asymptotics for the Kadomtsev--Petviashvili I equation,
+\href{https://arxiv.org/abs/2409.14480}{arXiv:2409.14480}.
+
+\bibitem{IKT} A. D. Ionescu, C. E. Kenig and D. Tataru,
+\doi{10.1007/s00222-008-0115-0}{Global well-posedness of the KP-I initial-value problem in the energy space},
+\emph{Invent. Math.} \textbf{173} (2008), no.~2, 265--304.
+
+\bibitem{KVZ} R. Killip, M. Vi\c{s}an and X. Zhang,
+\doi{10.1007/s00039-018-0444-0}{Low regularity conservation laws for integrable PDE},
+\emph{Geom. Funct. Anal.} \textbf{28} (2018), no.~4, 1062--1090.
+
+\bibitem{LW} Y. Liu and J. Wei,
+\doi{10.1007/s00205-019-01413-5}{Nondegeneracy, Morse index and orbital stability of the KP-I lump solution},
+\emph{Arch. Ration. Mech. Anal.} \textbf{234} (2019), no.~3, 1335--1389.
+
+\bibitem{LWY} Y. Liu, J. Wei and W. Yang,
+\doi{10.1112/plms.12619}{Uniqueness of lump solution to the KP-I equation},
+\emph{Proc. Lond. Math. Soc.} (3) \textbf{129} (2024), no.~1, e12619.
+
+\bibitem{RT} F. Rousset and N. Tzvetkov,
+\doi{10.1016/j.matpur.2008.07.004}{Transverse nonlinear instability of solitary waves for some Hamiltonian PDE's},
+\emph{J. Math. Pures Appl.} (9) \textbf{90} (2008), no.~6, 550--590.
+
+\bibitem{Simon} B. Simon,
+\doi{10.1090/surv/120}{\emph{Trace Ideals and Their Applications}},
+second ed., Mathematical Surveys and Monographs, vol.~120,
+American Mathematical Society, Providence, RI, 2005.
+
+\bibitem{VA} J. Villarroel and M. J. Ablowitz,
+\doi{10.1007/s002200050716}{On the discrete spectrum of the nonstationary Schr\"odinger equation and multipole lumps of the Kadomtsev--Petviashvili I equation},
+\emph{Comm. Math. Phys.} \textbf{207} (1999), no.~1, 1--42.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,34 @@
+{
+  "title": "Orbital stability of separating KP-I lumps in the mass norm and an obstruction to finite soliton resolution",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-28",
+  "version": "1.0.0",
+  "creators": [
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669",
+      "affiliations": []
+    },
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485",
+      "affiliations": []
+    }
+  ],
+  "description": "<p>For the KP-I equation on the plane, a conserved holomorphic determinant assigns mass to its zeros. Each fundamental lump saturates the mass bound for one zero. This yields forward orbital stability in the mass and energy norms for a fixed finite train of boosted lumps with strictly ordered projected velocities and sufficiently large ordered projected gaps. The mass estimate for energy solutions is independent of the initial energy.</p><p>On a dense Gδ set of real energy data, even a subsequential decomposition into finitely many pairwise separating fundamental lumps with fixed parameters and free radiation with vanishing L² error is impossible. The argument uses persistence of simple zeros and the zero-free limiting determinant of the free evolution. It leaves open more general forms of soliton resolution.</p>",
+  "keywords": [
+    "KP-I equation",
+    "orbital stability",
+    "lump solutions",
+    "perturbation determinants",
+    "soliton resolution"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/zxcipo753/kp-i-separating-lump-trains-soliton-resolution",
+      "scheme": "url",
+      "relation": "isSupplementTo"
+    }
+  ]
+}
